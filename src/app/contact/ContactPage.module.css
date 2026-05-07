@@ -1,0 +1,133 @@
+.page {
+  min-height: 100vh;
+  background: var(--hazem-charcoal);
+  color: var(--hazem-bone);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding: clamp(8rem, 14vw, 12rem) var(--container-padding) clamp(4rem, 8vw, 7rem);
+}
+
+.copy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  color: var(--hazem-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.copy h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.copy p {
+  margin: 0;
+  direction: rtl;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.7rem, 4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.contactOptions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.contactOptions a {
+  color: rgba(245, 240, 232, 0.72);
+  font-weight: 700;
+}
+
+.contactOptions a:hover {
+  color: var(--hazem-green);
+}
+
+.formPanel {
+  border: 1px solid var(--hazem-line);
+  background: rgba(245, 240, 232, 0.035);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.form {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.form span {
+  color: var(--hazem-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  border: 1px solid rgba(245, 240, 232, 0.16);
+  background: rgba(26, 26, 26, 0.6);
+  color: var(--hazem-bone);
+  padding: 1rem;
+  outline: none;
+  resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--hazem-green);
+}
+
+.form button {
+  border: 1px solid var(--hazem-green);
+  background: var(--hazem-green);
+  color: var(--hazem-charcoal);
+  padding: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.form button:disabled {
+  opacity: 0.55;
+}
+
+.success h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.success p,
+.errorText {
+  color: rgba(245, 240, 232, 0.72);
+}
+
+.errorText {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}

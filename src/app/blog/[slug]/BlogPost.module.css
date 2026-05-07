@@ -1,0 +1,132 @@
+.page {
+  min-height: 100vh;
+  background: var(--hazem-bone);
+  color: var(--hazem-charcoal);
+}
+
+.hero {
+  padding: clamp(8rem, 14vw, 12rem) var(--container-padding) clamp(3rem, 7vw, 6rem);
+  background: var(--hazem-charcoal);
+  color: var(--hazem-bone);
+}
+
+.backLink,
+.meta,
+.articleAside,
+.relatedLabel {
+  color: var(--hazem-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.backLink {
+  display: inline-flex;
+  margin-bottom: 3rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3.3rem, 9vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.hero p {
+  max-width: 48rem;
+  margin: 1.5rem 0 0;
+  color: rgba(245, 240, 232, 0.72);
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  line-height: 1.55;
+}
+
+.articleShell {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.28fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(4rem, 8vw, 7rem) var(--container-padding);
+}
+
+.articleAside {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+  color: var(--hazem-muted-green);
+}
+
+.articleAside p {
+  margin-top: 1rem;
+  color: rgba(26, 26, 26, 0.62);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-transform: none;
+}
+
+.articleBody {
+  max-width: 820px;
+}
+
+.related {
+  padding: clamp(4rem, 8vw, 7rem) var(--container-padding);
+  background: var(--hazem-charcoal);
+  color: var(--hazem-bone);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 2rem;
+  background: var(--hazem-line);
+  border: 1px solid var(--hazem-line);
+}
+
+.relatedCard {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--hazem-charcoal);
+}
+
+.relatedCard span {
+  color: var(--hazem-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.relatedCard h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2vw, 2.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.relatedCard p {
+  margin: 0;
+  color: rgba(245, 240, 232, 0.68);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .articleShell,
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .articleAside {
+    position: static;
+  }
+}

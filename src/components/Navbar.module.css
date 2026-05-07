@@ -1,0 +1,136 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem var(--container-padding);
+  color: var(--hazem-bone);
+  background: rgba(26, 26, 26, 0.76);
+  border-bottom: 1px solid rgba(245, 240, 232, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--hazem-bone);
+}
+
+.logo span {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--hazem-green);
+}
+
+.logo small {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.desktopLinks {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.link,
+.cta,
+.menuButton,
+.mobileLink {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.link {
+  color: rgba(245, 240, 232, 0.72);
+  transition: color 180ms ease;
+}
+
+.link:hover {
+  color: var(--hazem-bone);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.cta {
+  padding: 0.8rem 1rem;
+  color: var(--hazem-charcoal);
+  background: var(--hazem-green);
+  border: 1px solid var(--hazem-green);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.cta:hover {
+  background: var(--hazem-bright-green);
+  transform: translateY(-1px);
+}
+
+.menuButton {
+  display: none;
+  color: var(--hazem-bone);
+  background: transparent;
+  border: 1px solid rgba(245, 240, 232, 0.22);
+  padding: 0.8rem 1rem;
+}
+
+.mobilePanel {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .nav {
+    grid-template-columns: auto auto;
+  }
+
+  .desktopLinks,
+  .cta {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .mobilePanel {
+    position: fixed;
+    top: calc(100% + 1px);
+    left: 0;
+    width: 100%;
+    display: grid;
+    gap: 1px;
+    background: rgba(245, 240, 232, 0.12);
+    border-bottom: 1px solid rgba(245, 240, 232, 0.12);
+    transform: translateY(-130%);
+    transition: transform 260ms ease;
+    pointer-events: none;
+  }
+
+  .mobilePanelOpen {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobileLink {
+    padding: 1.2rem var(--container-padding);
+    background: var(--hazem-charcoal);
+    color: var(--hazem-bone);
+  }
+}

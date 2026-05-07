@@ -1,0 +1,328 @@
+.pageWrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  background: var(--hazem-charcoal);
+  color: var(--hazem-bone);
+  padding: clamp(8rem, 14vw, 12rem) var(--container-padding) clamp(4rem, 8vw, 7rem);
+}
+
+.intro {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.intro span {
+  color: var(--hazem-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.intro p {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.7rem, 4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.listingCard {
+  width: 100%;
+  border: 1px solid var(--hazem-line);
+  background: rgba(245, 240, 232, 0.035);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.profileName {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.profileBio {
+  color: rgba(245, 240, 232, 0.68);
+  line-height: 1.65;
+}
+
+.divider {
+  height: 1px;
+  margin: 2rem 0;
+  background: var(--hazem-line);
+}
+
+.eventItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.1);
+}
+
+.eventDot {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.45rem;
+}
+
+.eventItemTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--hazem-bone);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.eventItemDesc {
+  margin-top: 0.5rem;
+  color: rgba(245, 240, 232, 0.62);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.eventItemArrow {
+  color: var(--hazem-green);
+}
+
+@media (max-width: 900px) {
+  .pageWrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bookingCard {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.35fr) minmax(0, 1fr);
+  border: 1px solid var(--hazem-line);
+  background: rgba(245, 240, 232, 0.035);
+}
+
+.sidebar {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-right: 1px solid var(--hazem-line);
+}
+
+.sidebarPhoto {
+  display: none;
+}
+
+.sidebarName,
+.sidebarTitle,
+.stepHeading,
+.successTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sidebarName {
+  color: var(--hazem-green);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.sidebarTitle {
+  font-size: clamp(1.7rem, 3vw, 3.6rem);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.sidebarMeta,
+.sidebarDesc {
+  display: flex;
+  gap: 0.65rem;
+  color: rgba(245, 240, 232, 0.68);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin-top: 1rem;
+}
+
+.mainContent {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.stepHeading {
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.calendarWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.4fr);
+  gap: 2rem;
+}
+
+.monthNav,
+.dayHeaders,
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.monthNav {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.monthLabel {
+  text-align: center;
+  font-weight: 800;
+}
+
+.monthNavBtn,
+.dayAvailable,
+.daySelected,
+.dayUnavailable,
+.timeSlot,
+.timeSlotNextBtn,
+.backBtn,
+.addGuestsBtn,
+.scheduleBtn {
+  border: 1px solid rgba(245, 240, 232, 0.16);
+  background: transparent;
+  color: var(--hazem-bone);
+  padding: 0.75rem;
+}
+
+.dayHeaders {
+  color: var(--hazem-green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dayAvailable:hover,
+.timeSlot:hover {
+  border-color: var(--hazem-green);
+}
+
+.daySelected,
+.timeSlotNextBtn,
+.scheduleBtn {
+  background: var(--hazem-green);
+  color: var(--hazem-charcoal);
+  border-color: var(--hazem-green);
+  font-weight: 800;
+}
+
+.dayUnavailable {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.dayEmpty {
+  min-height: 2.75rem;
+}
+
+.timezoneBar,
+.timeSlotsDate {
+  margin-top: 1.5rem;
+  color: rgba(245, 240, 232, 0.62);
+  font-size: 0.9rem;
+}
+
+.timeSlotsPanel,
+.formSection,
+.formGroup,
+.commMethodGroup {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.timeSlotSelected {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.timeSlotSelectedTime {
+  border: 1px solid var(--hazem-green);
+  padding: 0.75rem;
+}
+
+.formSection {
+  max-width: 720px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formLabel,
+.commMethodLabel {
+  color: var(--hazem-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.formInput,
+.formTextarea,
+.formSelect {
+  width: 100%;
+  border: 1px solid rgba(245, 240, 232, 0.16);
+  background: rgba(26, 26, 26, 0.65);
+  color: var(--hazem-bone);
+  padding: 1rem;
+}
+
+.formTextarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.commOption {
+  color: rgba(245, 240, 232, 0.75);
+}
+
+.termsText,
+.successSub {
+  color: rgba(245, 240, 232, 0.55);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.successWrap {
+  display: grid;
+  place-items: center;
+  min-height: 40vh;
+  text-align: center;
+  padding: 3rem;
+}
+
+.successIcon {
+  color: var(--hazem-green);
+  font-size: 3rem;
+}
+
+@media (max-width: 900px) {
+  .bookingCard,
+  .calendarWrap,
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--hazem-line);
+  }
+}

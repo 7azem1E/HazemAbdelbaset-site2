@@ -1,0 +1,36 @@
+import { createClient } from '@/utils/supabase/server';
+import { notFound } from 'next/navigation';
+import { getBookingProfile } from '@/app/admin/booking-profile/actions';
+import Navbar from '@/components/Navbar';
+import FooterSection from '@/components/FooterSection';
+import BookingFlow from './BookingFlow';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const supabase = await createClient();
+    const { data } = await supabase.from('event_types').select('title').eq('slug', slug).single();
+    return { title: data ? `${data.title} - Book Now` : 'Book a Session' };
+}
+
+export default async function BookSlugPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const supabase = await createClient();
+    const { data: eventType } = await supabase
+        .from('event_types')
+        .select('*')
+        .eq('slug', slug)
+        .eq('is_active', true)
+        .single();
+
+    if (!eventType) notFound();
+
+    const profile = await getBookingProfile();
+
+    return (
+        <>
+            <Navbar />
+            <BookingFlow eventType={eventType} profile={profile} />
+            <FooterSection />
+        </>
+    );
+}
